@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const CONFIG = {
-  SITE: 'https://www.furnituresultan.com',
-  SITEMAP_URL: 'https://www.furnituresultan.com/sitemap.xml',
+  SITE: 'https://suarslab.furnituresultan.com',
+  SITEMAP_URL: 'https://suarslab.furnituresultan.com/sitemap.xml',
   CONCURRENCY: 12,
   MAX_URLS: 15000,
   SKIP_ESTIMATED_PRICE: false,
@@ -14,7 +14,7 @@ const CONFIG = {
   // Estimasi default (hari dari hari ini) jika preorder tidak punya tanggal di HTML/JSON-LD
   PREORDER_DEFAULT_DAYS: 21,
   UPGRADE_BLOGGER_IMAGE_SIZE: 's1600',
-  DEFAULT_BRAND: 'Sultan Klasik Furniture',
+  DEFAULT_BRAND: 'Sultan Furniture',
   OUTPUT_FILE: 'docs/feed.xml'
 };
 
@@ -167,7 +167,7 @@ function parseProductPage(url, html) {
   const currency =
     extractProp(html, 'priceCurrency', 'content') ||
     offer?.priceCurrency ||
-    'IDR';
+    'USD';
 
   const brand =
     extractProp(html, 'brand', null) ||
@@ -426,7 +426,7 @@ function parsePrice(value) {
 }
 
 function formatPrice(price, currency) {
-  return `${price.toFixed(2)} ${String(currency || 'IDR').toUpperCase()}`;
+  return `${price.toFixed(2)} ${String(currency || 'USD').toUpperCase()}`;
 }
 
 function mapAvailability(href) {
@@ -476,9 +476,9 @@ function buildRssFeed(products) {
     '<?xml version="1.0" encoding="UTF-8"?>' +
     '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">' +
     '<channel>' +
-    '<title>Sultan Furniture Product Feed</title>' +
+    '<title>Sultan Furniture - Suar Wood Slab Product Feed</title>' +
     `<link>${xmlEscape(CONFIG.SITE)}</link>` +
-    '<description>Automatically generated product feed from Sultan Furniture Blogger</description>' +
+    '<description>Automatically generated Suar wood slab product feed from suarslab.furnituresultan.com</description>' +
     items +
     '</channel></rss>'
   );
